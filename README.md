@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MZIGAE
 
-## Getting Started
+Turn Property Data Into Investment Decisions.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Supabase (Auth + Database + Storage)
+- PapaParse (CSV parsing)
+- Recharts (charts)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone and install**
+   ```bash
+   cd mzigae
+   npm install
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Supabase**
+   - Create a project at [supabase.com](https://supabase.com)
+   - Run the migration in `supabase/migrations/001_reports.sql` via Supabase SQL Editor
+   - Enable Email auth in Authentication > Providers
+   - Create Storage bucket `uploads` (public) if not created by migration
 
-## Learn More
+3. **Environment**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Add your Supabase URL and anon key to `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run**
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## User Flow
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Landing → Start Free → Login
+2. Sign up (first time) or Sign in
+3. Dashboard → Upload CSV
+4. Upload CSV (required columns: price, rent, date)
+5. Report page with score, risk, opportunity, chart
 
-## Deploy on Vercel
+## CSV Format
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Required columns (case-insensitive):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `price` - Property price
+- `rent` - Monthly rent
+- `date` - Date string
+
+## Deploy (Vercel)
+
+1. Push to GitHub
+2. Import in Vercel
+3. Add env vars: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
